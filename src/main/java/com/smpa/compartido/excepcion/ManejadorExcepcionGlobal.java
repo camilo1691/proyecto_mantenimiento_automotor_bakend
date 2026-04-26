@@ -85,9 +85,13 @@ public class ManejadorExcepcionGlobal implements ExceptionMapper<Exception> {
 
         // ── Error genérico ────────────────────────────────────────────────────
         return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
-                .entity(RespuestaApi.error(
-                        "Error interno del servidor. Contacte al administrador"))
-                .build();
+        .entity(RespuestaApi.error(
+                // ✅ Ahora muestra el mensaje real del error
+                "Error interno: " + excepcion.getMessage() + 
+                (excepcion.getCause() != null ? 
+                " | Causa: " + excepcion.getCause().getMessage() : "")
+        ))
+        .build();
     }
 
     // ─────────────────────────────────────────────────────────────────────────

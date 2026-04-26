@@ -12,13 +12,13 @@ public class RespuestaApi<T> {
     private Object errores;
     private LocalDateTime timestamp;
 
-    // ─── Constructor privado — usar métodos estáticos ─────────────────────────
+    // ─── Constructor privado — para usar métodos estáticos ─────────────────────────
     private RespuestaApi() {
         this.timestamp = LocalDateTime.now();
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // MÉTODOS ESTÁTICOS DE FÁBRICA
+    // MÉTODOS ESTÁTICOS 
     // ─────────────────────────────────────────────────────────────────────────
 
     public static <T> RespuestaApi<T> exito(T datos, String mensaje) {

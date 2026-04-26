@@ -5,7 +5,7 @@ public enum TipoCombustible {
     DIESEL("Diésel"),
     GAS_NATURAL("Gas Natural"),
     ELECTRICO("Eléctrico"),
-    HIBRIDO("Híbrido");
+    HIBRIDO("Híbrido gasolina y gas");
 
     private final String descripcion;
 

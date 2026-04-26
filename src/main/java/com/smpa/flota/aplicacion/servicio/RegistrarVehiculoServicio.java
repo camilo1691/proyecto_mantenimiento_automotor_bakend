@@ -11,6 +11,7 @@ import com.smpa.flota.dominio.modelo.FotoVehiculo;
 import com.smpa.flota.dominio.modelo.Vehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.EstadoVehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.TipoDocumento;
+//import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
 import com.smpa.flota.infraestructura.adaptador.entrada.rest.dto.RegistrarVehiculoSolicitud;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -176,6 +177,9 @@ public class RegistrarVehiculoServicio implements RegistrarVehiculoCasoUso {
                 solicitud.getTipoServicio()
         );
     }
+    
+
+    
 
     // ─────────────────────────────────────────────────────────────────────────
     // DETERMINACIÓN DE ESTADO — Escenarios 1, 4 y 5

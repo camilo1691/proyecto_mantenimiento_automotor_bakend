@@ -1,6 +1,8 @@
 package com.smpa.flota.infraestructura.adaptador.entrada.rest.dto;
 
+import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.EstadoVehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.MarcaVehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible;
 import com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio;
 import java.time.LocalDateTime;
@@ -10,10 +12,10 @@ public class VehiculoRespuesta {
 
     private Long id;
     private String placa;
-    private String marca;
+    private MarcaVehiculo marca;
     private String modelo;
     private Integer anio;
-    private String color;
+    private ColorVehiculo color;
     private String numeroMotor;
     private String numeroChassis;
     private TipoCombustible tipoCombustible;
@@ -82,8 +84,8 @@ public class VehiculoRespuesta {
     public String getPlaca() { return placa; }
     public void setPlaca(String placa) { this.placa = placa; }
 
-    public String getMarca() { return marca; }
-    public void setMarca(String marca) { this.marca = marca; }
+    public MarcaVehiculo getMarca() { return marca; }
+    public void setMarca(MarcaVehiculo marca) { this.marca = marca; }
 
     public String getModelo() { return modelo; }
     public void setModelo(String modelo) { this.modelo = modelo; }
@@ -91,8 +93,8 @@ public class VehiculoRespuesta {
     public Integer getAnio() { return anio; }
     public void setAnio(Integer anio) { this.anio = anio; }
 
-    public String getColor() { return color; }
-    public void setColor(String color) { this.color = color; }
+    public ColorVehiculo getColor() { return color; }
+    public void setColor(ColorVehiculo color) { this.color = color; }
 
     public String getNumeroMotor() { return numeroMotor; }
     public void setNumeroMotor(String numeroMotor) { this.numeroMotor = numeroMotor; }

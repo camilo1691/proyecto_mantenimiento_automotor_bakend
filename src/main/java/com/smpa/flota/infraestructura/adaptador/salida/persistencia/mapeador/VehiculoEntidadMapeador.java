@@ -3,6 +3,7 @@ package com.smpa.flota.infraestructura.adaptador.salida.persistencia.mapeador;
 import com.smpa.flota.dominio.modelo.DocumentoVehiculo;
 import com.smpa.flota.dominio.modelo.FotoVehiculo;
 import com.smpa.flota.dominio.modelo.Vehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
 import com.smpa.flota.infraestructura.adaptador.salida.persistencia.entidad.DocumentoVehiculoEntidad;
 import com.smpa.flota.infraestructura.adaptador.salida.persistencia.entidad.FotoVehiculoEntidad;
 import com.smpa.flota.infraestructura.adaptador.salida.persistencia.entidad.VehiculoEntidad;
@@ -130,4 +131,14 @@ public class VehiculoEntidadMapeador {
         entidad.setTamanoBytes(foto.getTamanoBytes());
         return entidad;
     }
+
+    /* private ColorVehiculo convertirStringAColorVehiculo(String colorStr) {
+        if (colorStr == null) return null;
+        for (ColorVehiculo color : ColorVehiculo.values()) {
+            if (color.getDescripcion().equalsIgnoreCase(colorStr)) {
+                return color;
+            }
+        }
+        return null;
+    } */
 }

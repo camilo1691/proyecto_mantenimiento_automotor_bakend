@@ -9,10 +9,10 @@ public class Vehiculo {
 
     private Long id;
     private String placa;
-    private String marca;
+    private MarcaVehiculo marca;
     private String modelo;
     private Integer anio;
-    private String color;
+    private ColorVehiculo color;
     private String numeroMotor;
     private String numeroChassis;
     private TipoCombustible tipoCombustible;
@@ -26,8 +26,8 @@ public class Vehiculo {
 
     public Vehiculo() {}
 
-    public Vehiculo(String placa, String marca, String modelo, Integer anio,
-                    String color, String numeroMotor, String numeroChassis,
+    public Vehiculo(String placa, MarcaVehiculo marca, String modelo, Integer anio,
+                    ColorVehiculo color, String numeroMotor, String numeroChassis,
                     TipoCombustible tipoCombustible, Integer capacidadPasajeros,
                     TipoServicio tipoServicio) {
         this.placa = placa;
@@ -52,8 +52,8 @@ public class Vehiculo {
     public String getPlaca() { return placa; }
     public void setPlaca(String placa) { this.placa = placa; }
 
-    public String getMarca() { return marca; }
-    public void setMarca(String marca) { this.marca = marca; }
+    public MarcaVehiculo getMarca() { return marca; }
+    public void setMarca(MarcaVehiculo marca) { this.marca = marca; }
 
     public String getModelo() { return modelo; }
     public void setModelo(String modelo) { this.modelo = modelo; }
@@ -61,8 +61,8 @@ public class Vehiculo {
     public Integer getAnio() { return anio; }
     public void setAnio(Integer anio) { this.anio = anio; }
 
-    public String getColor() { return color; }
-    public void setColor(String color) { this.color = color; }
+    public ColorVehiculo getColor() { return color; }
+    public void setColor(ColorVehiculo color) { this.color = color; }
 
     public String getNumeroMotor() { return numeroMotor; }
     public void setNumeroMotor(String numeroMotor) { this.numeroMotor = numeroMotor; }

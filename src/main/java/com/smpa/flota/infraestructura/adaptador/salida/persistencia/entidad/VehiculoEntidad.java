@@ -1,6 +1,8 @@
 package com.smpa.flota.infraestructura.adaptador.salida.persistencia.entidad;
 
+import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.EstadoVehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.MarcaVehiculo;
 import com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible;
 import com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio;
 import jakarta.persistence.*;
@@ -27,7 +29,7 @@ public class VehiculoEntidad {
     private String placa;
 
     @Column(name = "marca", nullable = false, length = 50)
-    private String marca;
+    private MarcaVehiculo marca;
 
     @Column(name = "modelo", nullable = false, length = 50)
     private String modelo;
@@ -35,8 +37,9 @@ public class VehiculoEntidad {
     @Column(name = "anio", nullable = false)
     private Integer anio;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "color", nullable = false, length = 30)
-    private String color;
+    private ColorVehiculo color;
 
     @Column(name = "numero_motor", nullable = false, length = 50)
     private String numeroMotor;
@@ -102,8 +105,8 @@ public class VehiculoEntidad {
     public String getPlaca() { return placa; }
     public void setPlaca(String placa) { this.placa = placa; }
 
-    public String getMarca() { return marca; }
-    public void setMarca(String marca) { this.marca = marca; }
+    public MarcaVehiculo getMarca() { return marca; }
+    public void setMarca(MarcaVehiculo marca) { this.marca = marca; }
 
     public String getModelo() { return modelo; }
     public void setModelo(String modelo) { this.modelo = modelo; }
@@ -111,8 +114,8 @@ public class VehiculoEntidad {
     public Integer getAnio() { return anio; }
     public void setAnio(Integer anio) { this.anio = anio; }
 
-    public String getColor() { return color; }
-    public void setColor(String color) { this.color = color; }
+    public ColorVehiculo getColor() { return color; }
+    public void setColor(ColorVehiculo color) { this.color = color; }
 
     public String getNumeroMotor() { return numeroMotor; }
     public void setNumeroMotor(String numeroMotor) { this.numeroMotor = numeroMotor; }

@@ -2,6 +2,11 @@ package com.smpa.flota.infraestructura.adaptador.entrada.rest;
 
 import com.smpa.flota.aplicacion.puerto.entrada.RegistrarVehiculoCasoUso;
 import com.smpa.flota.dominio.modelo.Vehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.MarcaVehiculo;
+import com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible;
+import com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio;
+//import com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo;
 import com.smpa.flota.infraestructura.adaptador.entrada.rest.dto.RegistrarVehiculoSolicitud;
 import com.smpa.flota.infraestructura.adaptador.entrada.rest.dto.VehiculoRespuesta;
 import com.smpa.flota.infraestructura.adaptador.entrada.rest.mapeador.VehiculoMapeador;
@@ -15,6 +20,7 @@ import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.jboss.resteasy.reactive.multipart.FileUpload;
 import org.jboss.resteasy.reactive.RestForm;
+import java.util.Arrays;
 
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -34,6 +40,56 @@ public class VehiculoRecurso {
     @Inject
     VehiculoMapeador vehiculoMapeador;
 
+    // ======================================================
+    // NUEVOS ENDPOINTS PARA LISTAS DESPLEGABLES
+    // ======================================================
+    
+    @GET
+    @Path("/marcas")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)  // Este GET no consume nada, pero se deja por consistencia
+    @Operation(summary = "Listar todas las marcas de vehículos disponibles")
+    public Response listarMarcas() {
+        List<MarcaVehiculo> marcas = Arrays.asList(MarcaVehiculo.values());
+        return Response.ok(marcas).build();
+    }
+
+    @GET
+    @Path("/modelos-por-marca/{marca}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Obtener modelos disponibles por marca")
+    public Response getModelosPorMarca(@PathParam("marca") MarcaVehiculo marca) {
+        return Response.ok(marca.getModelos()).build();
+    }
+
+    @GET
+    @Path("/tipos-combustible")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Listar todos los tipos de combustible disponibles")
+    public Response listarTiposCombustible() {
+        return Response.ok(Arrays.asList(TipoCombustible.values())).build();
+    }
+
+    @GET
+    @Path("/tipos-servicio")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Listar todos los tipos de servicio disponibles")
+    public Response listarTiposServicio() {
+        return Response.ok(Arrays.asList(TipoServicio.values())).build();
+    }
+    @GET
+    @Path("/color-de-vehiculo")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Listar todos los colores disponibles")
+    public Response listarColoresVehiculo() {
+        return Response.ok(Arrays.asList(ColorVehiculo.values())).build();
+    }
+
+
     // ─────────────────────────────────────────────────────────────────────────
     // POST /api/v1/vehiculos — Registrar vehículo
     // ─────────────────────────────────────────────────────────────────────────
@@ -51,7 +107,8 @@ public class VehiculoRecurso {
             String placa,
             @RestForm("Marca") 
             @Schema(defaultValue = "Chevrolet")
-            String marca,
+            com.smpa.flota.dominio.modelo.enumeraciones.MarcaVehiculo marca,
+            //String marca,
             @RestForm("Modelo")
             @Schema(defaultValue = "Aveo")
             String modelo,
@@ -60,7 +117,8 @@ public class VehiculoRecurso {
             Integer anio,
             @RestForm("Color")
             @Schema(defaultValue = "Azul")
-            String color,
+            com.smpa.flota.dominio.modelo.enumeraciones.ColorVehiculo color,
+            //String color,
             @RestForm("Numero Motor")
             @Schema(defaultValue = "MTR123456")
             String numeroMotor,
@@ -69,13 +127,15 @@ public class VehiculoRecurso {
             String numeroChassis,
             @RestForm("Tipo Combustible")
             @Schema(defaultValue = "Gasolina")
-            String tipoCombustible,
+            //String tipoCombustible,
+            com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible tipoCombustible,
             @RestForm("Capacidad Pasajeros")
             @Schema(defaultValue = "5")
             Integer capacidadPasajeros,
             @RestForm("Tipo Servicio")
             @Schema (defaultValue = "Especial")
-            String tipoServicio,
+            com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio tipoServicio,
+            //String tipoServicio,
             @RestForm("Guardar Como PreRegistro")
             @Schema(defaultValue = "Si/No")
             boolean guardarComoPreRegistro,
@@ -128,11 +188,12 @@ public class VehiculoRecurso {
         solicitud.setColor(color);
         solicitud.setNumeroMotor(numeroMotor);
         solicitud.setNumeroChassis(numeroChassis);
-        solicitud.setTipoCombustible(
-                com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible.valueOf(tipoCombustible));
+        //solicitud.setTipoCombustible(
+        //        com.smpa.flota.dominio.modelo.enumeraciones.TipoCombustible.valueOf(tipoCombustible));
+        solicitud.setTipoCombustible(tipoCombustible);
         solicitud.setCapacidadPasajeros(capacidadPasajeros);
-        solicitud.setTipoServicio(
-                com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio.valueOf(tipoServicio));
+        //solicitud.setTipoServicio(
+                //com.smpa.flota.dominio.modelo.enumeraciones.TipoServicio.valueOf(tipoServicio));
         solicitud.setGuardarComoPreRegistro(guardarComoPreRegistro);
 
         // ── Mapear fechas de vencimiento ──────────────────────────────────────
